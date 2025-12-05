@@ -57,8 +57,8 @@ function CaseDetailTabs({ activeTab, onTabChange }: { activeTab: TabType; onTabC
 
 function TabContent({ activeTab }: { activeTab: TabType }) {
   return (
-    <div className="bg-[#fdfdfd] min-h-[600px] md:min-h-[791px] mb-[-1px] relative rounded-bl-[4px] rounded-br-[4px] rounded-tr-[4px] shrink-0 w-full z-[1] p-4 md:p-8">
-      <div aria-hidden="true" className="absolute border border-[#6e6e6e] border-solid inset-0 pointer-events-none rounded-bl-[4px] rounded-br-[4px] rounded-tr-[4px]" />
+    <div className="bg-[#fdfdfd] min-h-full mb-[-1px] relative shrink-0 w-full z-[1] p-4 md:p-8">
+      <div aria-hidden="true" className="absolute border-t border-[#6e6e6e] border-solid inset-0 pointer-events-none" />
       <div className="relative z-10">
         {activeTab === 'timeline' && (
           <div>
@@ -87,10 +87,10 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>('timeline');
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="h-screen w-screen flex flex-col bg-white overflow-hidden">
       {/* Fixed tabs container */}
-      <div className="sticky top-0 bg-white z-50 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4">
+      <div className="bg-white z-50 shadow-sm shrink-0">
+        <div className="w-full">
           <div className="box-border content-stretch flex flex-col isolate items-start pb-[2px] pt-0 px-0 relative w-full" data-name="Right side">
             <CaseDetailTabs activeTab={activeTab} onTabChange={setActiveTab} />
           </div>
@@ -98,7 +98,7 @@ export default function App() {
       </div>
       
       {/* Tab content */}
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="flex-1 overflow-auto w-full">
         <TabContent activeTab={activeTab} />
       </div>
     </div>
